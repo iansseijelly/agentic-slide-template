@@ -65,7 +65,8 @@ html, body, #app, #slide-content { background: var(--deck-bg); }
 .deck.cover .eyebrow { margin-top: 22px; margin-bottom: 60px; }
 .deck.cover h1 { font-size: var(--deck-cover-size); line-height: 1.06; margin-bottom: 35px; }
 .deck.cover .lead { font-size: 28px; line-height: 1.5; }
-.deck .cover-bottom { margin-top: 62px; font-size: 20px; color: var(--deck-secondary); }
+/* Pinned to the slide, not to the title, so presenter details never move. */
+.deck .cover-bottom { position: absolute; left: var(--deck-gutter); right: var(--deck-gutter); bottom: 76px; font-size: 20px; color: var(--deck-secondary); }
 .deck .cover-bottom p { margin: 0 0 9px; }
 .deck.section-divider .deck-content { display: flex; flex-direction: column; justify-content: center; }
 .deck.section-divider .eyebrow { color: var(--deck-accent); margin-bottom: 36px; }

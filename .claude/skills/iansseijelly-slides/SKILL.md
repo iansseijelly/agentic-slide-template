@@ -34,8 +34,10 @@ Visual rules already built into the theme; keep them when adding components or d
   list numbers and structure stay in the text colour.
 - Filled boxes have no outline; corners are rounded. An accent outline marks a single highlighted box.
 - Inter for all non-code text, Source Code Pro for code. No display or typewriter fonts.
-- Arrowheads in SVG diagrams are filled triangles (`markerUnits="userSpaceOnUse"`), not open chevrons,
-  so dashed lines don't poke through.
+- Arrows: `<DiagramArrow>` in SVG diagrams, `--arrowhead` and `--arrow-dash` in HTML diagrams; no
+  hand-made markers. One style: a 2px line, square bends, a small sharp filled head. A split from one
+  source is a shared stem and bar with square corners; each branch starts at the source. Revealed on a
+  click, an arrow draws itself from its source.
 - Lay out diagrams with HTML/CSS (grid, flex, padding) where possible so boxes size to their text.
   Hand-placed SVG coordinates are for genuinely geometric figures such as timelines.
 - Code is one size and wraps; it never scrolls. Keep lines short enough that they don't wrap.
@@ -68,6 +70,8 @@ shows it, cut it; the presenter says it aloud.
 **Wording.**
 
 - Plain words over abstract ones: not "a semantic object layer", not "leverages".
+- Titles are plain labels, not punchy hooks: "Desirable Trace Properties", not "What a Printf Trace
+  Lacks".
 - Too many words is a failure even when each is correct; cut before polishing.
 - Labels that belong together are grammatically parallel (e.g. "capture sinks (SystemVerilog)",
   "site handlers (C++)", "manifest (JSON)").

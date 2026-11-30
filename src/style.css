@@ -26,7 +26,16 @@
     .label        Small grey caption above a block.
     .accent       Accent-coloured inline text.
     table         One table style. Use <b> for row headers.
-    ol.agenda     Numbered items in a two-column grid.
+    ol.agenda     Numbered items in a two-column grid. li.dim greys an item,
+                  e.g. to show which one comes next.
+
+  Diagrams
+    <DiagramArrow> The one arrow in SVG diagrams: :points="[[x, y], ...]",
+                  tone="muted" (default) or "accent", dashed. 2px line, square
+                  bends, small sharp filled head. Inside a v-click group it
+                  draws itself (--draw-delay on an ancestor delays it). HTML
+                  diagrams use the same head and dashes through --arrowhead
+                  and --arrow-dash (masks).
 
   Layouts: default, section (title + optional lead, centred), full-image
   (img.only-light + img.only-dark, then p.full-image-caption).
@@ -70,6 +79,12 @@ html.dark {
   --deck-accent: #30d158;
 }
 :root { --deck-accent-surface: color-mix(in srgb, var(--deck-accent) 16%, var(--deck-bg)); }
+/* DiagramArrow's head and dashes for HTML diagrams. --arrowhead points right: use it as a
+   mask on a 10 x 9 box filled with the arrow colour. --arrow-dash is one rounded dash and
+   its gap: repeat it as a mask along a 2px line (repeat-y at 2px 11px for a vertical line,
+   anchored at the line's start and offset so a dash meets the head). */
+:root { --arrowhead: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 9'%3E%3Cpath d='M10 4.5 L0 0 L0 9 Z'/%3E%3C/svg%3E"); }
+:root { --arrow-dash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 11'%3E%3Crect width='2' height='6' rx='1'/%3E%3C/svg%3E"); }
 html, body, #app, #slide-content { background: var(--deck-bg); }
 
 /* Frame. */
@@ -84,7 +99,10 @@ html, body, #app, #slide-content { background: var(--deck-bg); }
 /* Type. */
 .deck h1 { font-size: var(--title-size); line-height: 1.12; font-weight: 700; letter-spacing: -.018em; }
 .deck h2 { font-size: 31px; line-height: 1.2; font-weight: 700; margin: 0; }
-.deck p { margin: 0; opacity: 1 !important; }
+.deck p { margin: 0; }
+/* The default theme dims a paragraph right after a title; ours is full strength. Not !important,
+   so a paragraph hidden by v-click still hides. */
+.slidev-layout.deck h1 + p { opacity: 1; }
 .deck strong, .deck b { font-weight: 600; }
 .deck a { color: var(--deck-accent); border: 0; }
 .deck ul, .deck ol { margin: 0; padding-left: 1.15em; }
@@ -123,6 +141,7 @@ html, body, #app, #slide-content { background: var(--deck-bg); }
 .deck ol.agenda li::before { content: counter(list-item); position: absolute; left: 0; top: 4px; font-size: 22px; }
 .deck ol.agenda h2 { margin-bottom: 8px; }
 .deck ol.agenda p { font-size: 22px; color: var(--deck-secondary); }
+.deck ol.agenda li.dim { opacity: .35; }
 
 /* Section layout. */
 .deck.section-divider .deck-content { justify-content: center; gap: var(--gap-m); }

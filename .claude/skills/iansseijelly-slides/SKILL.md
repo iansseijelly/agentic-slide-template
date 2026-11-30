@@ -1,100 +1,121 @@
 ---
 name: iansseijelly-slides
-description: Content rules, styling API use and workflow for Slidev decks built on the iansseijelly slide template. Use whenever writing, revising, restyling or reviewing slides in this repository — adding a slide, rewording, cutting, laying out code or figures, or preparing the PDFs — so the deck reads as a person's talk and not as generated text.
+description: Content, styling, builds and workflow rules for Slidev decks on the iansseijelly slide template. Use for any slide work in this repository — writing or rewording slides, laying out code or diagrams, adding click builds, or preparing PDFs and commits — so the deck reads as a person's talk.
 ---
 
 # iansseijelly slides
 
 Goal: slides people read for their content. An audience that thinks "an agent made this" stops reading
-charitably, so the deck must not show the habits agents fall into. The rules below come from revising a
-real talk (object-centric event tracing, Nov 2026); each names the habit and the fix.
+charitably. The rules come from revising a real talk (object-centric event tracing, Nov 2026); slide
+numbers and file names in examples refer to that deck.
 
-## Styling: prefer the API, grow it from recurring patterns
+## Styling: compose from the API, grow it from recurring patterns
 
-The API is documented at the top of `src/style.css`. Compose slides from it when possible:
+The API is documented at the top of `src/style.css`; that comment is the source of truth.
 
-- Frame: a slide is a title plus a body. The body is centred vertically under the title automatically.
-  Avoid margins, spacers or `margin-top` offsets to position things.
-- Layout: `.cols` for side-by-side blocks (`style="--cols: 3fr 2fr"` for uneven widths), `.fit` to shrink
-  a block to its content. Columns stack their own children.
-- Content: fenced code, `pre.trace` for output, `.note` for the slide's point, `.lead` under a title,
-  `.presenter` on the title slide, `.label` for a rare caption, `.accent` for one highlight, plain tables
-  with `<b>` row headers, `ol.agenda`.
-- Layouts: `default`, `section` (title alone, or title + lead + presenter), `full-image` (light and dark
-  screenshot plus `p.full-image-caption`).
+- Position everything through the frame (title on top, body centred under it), `.cols` and `.fit`.
+- Build content from the documented classes: `pre.trace`, `.note` (the slide's one point), `.lead`,
+  `.presenter`, `.label`, `.accent`, tables with `<b>` row headers, `ol.agenda` with `li.dim`.
+- A slide-specific class is fine when the API doesn't fit; keep it small and next to the rest of the CSS.
+- When the same fix appears on a second slide, turn it into an API piece: generalize it, replace the
+  one-offs, and document it in the `style.css` comment.
 
-When the API doesn't fit, a slide-specific class or style is fine; keep it small and next to the rest of
-the CSS, not a margin hack to nudge one element. When the same kind of fix shows up on more than one slide,
-turn it into a common API piece: generalize it, replace the one-off versions, and document it in the
-comment block at the top of `style.css`. Prefer fixing a shared rule over overriding it on one slide.
+Visual rules built into the theme; keep them in new components and diagrams:
 
-Visual rules already built into the theme; keep them when adding components or diagrams:
+- Apple neutrals on white or black, green accent. The accent marks only what the slide stresses;
+  bullets, numbers and structure stay in the text colour.
+- Filled boxes without outlines, rounded corners. An accent outline marks one highlighted box.
+- Inter for text, Source Code Pro for code.
+- Code is one size and wraps; keep lines short enough to fit on one line.
 
-- Apple neutrals on white or black; green accent. Accent marks only what the slide stresses. Bullets,
-  list numbers and structure stay in the text colour.
-- Filled boxes have no outline; corners are rounded. An accent outline marks a single highlighted box.
-- Inter for all non-code text, Source Code Pro for code. No display or typewriter fonts.
-- Arrows: `<DiagramArrow>` in SVG diagrams, `--arrowhead` and `--arrow-dash` in HTML diagrams; no
-  hand-made markers. One style: a 2px line, square bends, a small sharp filled head. A split from one
-  source is a shared stem and bar with square corners; each branch starts at the source. Revealed on a
-  click, an arrow draws itself from its source.
-- Lay out diagrams with HTML/CSS (grid, flex, padding) where possible so boxes size to their text.
-  Hand-placed SVG coordinates are for genuinely geometric figures such as timelines.
-- Code is one size and wraps; it never scrolls. Keep lines short enough that they don't wrap.
+## Diagrams
 
-## Content: what makes a deck read as generated
+- Lay out with HTML/CSS (grid, flex, padding) where possible, so boxes size to their text. Use SVG for
+  geometric figures such as timelines.
+- In SVG, derive every position from a few layout constants (column start, width, gap), so changing one
+  keeps everything aligned (`TickToObjectView.vue`).
+- Keep a label in one group with the line or box it labels, so they move together.
+- Arrows: `<DiagramArrow>` in SVG, `--arrowhead` and `--arrow-dash` in HTML. One style: 2px line,
+  square bends, small sharp filled head.
+- A split from one source is a shared stem and bar with square corners, each branch starting at the
+  source (as in Apple's WWDC and Machine Learning Research figures).
+- A figure or log completes the story the slide tells: slide 11's typed log ends with #42 waiting on
+  #41 through `blocker=instruction#41`, matching the diagram's "blocked by" arrow.
 
-**Over-explaining (the biggest one).** Agents drizzle small explanations everywhere. For every label,
-caption, note or footer ask: does the slide fail without it? If the code, highlight or diagram already
-shows it, cut it; the presenter says it aloud.
+## Builds
 
-- A caption above every code block ("Add a field to the pipeline bundle", "Log processing in Python"):
-  cut. The code shows it.
-- Source footers ("Sodor: dpath.scala, simplified"): cut.
-- A note restating the figure ("Branch #40 squashes #41 and #42 at cycle 108." under a trace that shows
-  the squash): cut.
-- Side notes walking through code line by line ("RTL Condition / Collection Queries / Blocked By"): cut to
-  the one point, or nothing.
-- Small sub-labels under diagram row names that repeat the takeaway: cut.
-- Keep at most one sentence of prose per slide in `.note`.
+Before writing a build or animating a diagram, read `animation.md` in this folder: drawing, crisp
+rendering and how to step through clicks safely.
 
-**Rhythm tells.**
+- Reveal parts in the order you will speak about them, one idea per click.
+- Every click changes something visible.
+- Things appear in place, fading in or drawing themselves: slide 11's instructions fade in where they
+  sit.
+- For a process, advance one step per click and show its latest state at full strength, with history
+  greyed. Slide 16 crosses one clock edge per click: the edge marker moves, the arrow draws, the object
+  bar grows, and earlier stages turn grey.
+- Every element on a build slide advances the argument; drop the rest (the squash marker on the
+  reference waterfall went).
+- For a talk whose parts are listed up front, bring the list back before each part with the next part
+  at full strength and the others `li.dim` (`PropertyList.vue`).
 
-- Lists of exactly three by reflex, and three side notes, three arrows, three summary bullets. Count
-  items by the content.
-- Two-line contrasting takeaways ("RTL describes how state changes each tick. / Software is structured
-  around objects that persist.") and chiasmus ("its stage changes, its identity does not"). Say it once,
+## Content
+
+**Over-explaining is the biggest tell.** Each label, caption, note and footer earns its place only if
+the slide fails without it; what the code, highlight or diagram shows, the presenter says aloud.
+Typical cuts:
+
+- Captions above code blocks ("Add a field to the pipeline bundle").
+- Source footers ("Sodor: dpath.scala, simplified").
+- A note restating the figure ("Branch #40 squashes #41 and #42 at cycle 108.").
+- Side notes walking through code line by line; keep the one point.
+- Sub-labels under diagram row names that repeat the takeaway.
+- Prose beyond one sentence per slide; that sentence goes in `.note`.
+
+**Rhythm tells** to recognise and rewrite:
+
+- Lists of exactly three by reflex; count items by the content.
+- Two-line contrasting takeaways and chiasmus ("its stage changes, its identity does not"); say it once,
   plainly.
 - Title Case mini-headings and "X: Y" colon labels on everything.
 
-**Wording.**
+**Wording:**
 
-- Plain words over abstract ones: not "a semantic object layer", not "leverages".
-- Titles are plain labels, not punchy hooks: "Desirable Trace Properties", not "What a Printf Trace
-  Lacks".
-- Too many words is a failure even when each is correct; cut before polishing.
-- Labels that belong together are grammatically parallel (e.g. "capture sinks (SystemVerilog)",
-  "site handlers (C++)", "manifest (JSON)").
-- No "·" separators in labels; write "in" ("Strong Typing in EventTrace", "Declare the type in Chisel")
-  or a comma.
+- Plain, concrete words over abstract ones: "uses" for "leverages"; name the actual thing: "EventTrace
+  Architecture" (was "A Semantic Object Layer").
+- Titles are plain topic labels: "Desirable Trace Properties" (replacing the punchy "What a Printf
+  Trace Lacks"). Topic titles are preferred to claim-style sentence titles.
+- Notes say concretely what we can do, naming the things: "We can statically declare objects, their
+  fields, and the properties of each field." (was "The object type describes the state the runtime
+  keeps.")
+- Name things fully: "`i.fetch` accepts only a Fetch object".
+- Table headers are short noun phrases: "Challenges Today" (was "Why this is hard today").
+- Labels that belong together are grammatically parallel ("capture sinks (SystemVerilog)", "site
+  handlers (C++)", "manifest (JSON)").
+- Join label parts with "in" or a comma: "Strong Typing in EventTrace".
+- One name per thing everywhere: "Strong Typing" in the property list, titles and notes.
 
-**Structure.**
+**Structure:**
 
 - Open with why the topic matters, and set up what is missing before showing the solution.
-- Add transitions between parts: a section divider or one bridging slide, not a sentence on every slide.
-- Do not reorder an existing narrative; the order usually serves a purpose. Retitling is fine.
-- Not every concept needs the same number of slides or the same slide template.
+- Transitions between parts are a section divider or one bridging slide.
+- Keep the existing narrative order; retitling is fine.
+- Each concept gets the number of slides and the layout it needs.
 
 ## Working with the user
 
 - Before building new material, list in bullets what the slides should cover and agree it.
-- Before wording edits, list the exact changes (old → new, per slide) and wait for approval.
-- Make changes one at a time when the user asks for that; don't batch unrelated rewrites.
-- Don't render slides to inspect them yourself; it is slow. The user reviews in the dev server
-  (`npm run dev`). Use `check-layout.mjs` for mechanical checks instead.
+- Before wording edits, list the exact changes (old → new, per slide) and wait for approval; offer a
+  few options when the wording is open.
+- Make changes one at a time when asked.
+- The user reviews in the dev server. Use `check-layout.mjs` for mechanical checks, and a screenshot
+  only to verify a new visual mechanism.
 - Speaker notes are low priority; fix visible content.
-- Ask before committing. Regenerate the PDFs (`npm run export:light`, `npm run export:dark`) before
-  committing visible changes.
+- For design references, look at polished work (WWDC session slides, Apple Machine Learning Research
+  and security.apple.com figures).
+- Ask before committing. Before committing visible changes, regenerate both PDFs with the export
+  scripts in `package.json`, and read `git diff`: the user edits slides too, so include their edits
+  and say which ones you found.
 
 ## Checks
 
@@ -104,6 +125,7 @@ With the dev server running, from the repository root:
 node .claude/skills/iansseijelly-slides/check-layout.mjs [base-url] [slide-count]
 ```
 
-It reports code or traces that scroll or wrap, content taller than the slide, and anything sticking out
-past the side margins. Run it after layout or content changes; fix what it reports through the shared
-rules, then tell the user which slides changed so they can look.
+- Reports, at each slide's final click: code or traces that scroll or wrap, content taller than the
+  slide, and anything past the side margins.
+- Run it after layout or content changes, fix what it reports through the shared rules, then tell the
+  user which slides changed so they can look.

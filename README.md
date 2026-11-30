@@ -23,7 +23,7 @@ Replace them with your own.
 (`.cols`, `.fit`) and the content classes (`.note`, `.lead`, `.presenter`, `.label`,
 `pre.trace`, and others). Compose slides from these where possible, and turn
 recurring one-off styles into shared ones. The palette follows Apple's light and dark neutrals with a
-green accent; code uses Xcode's default colours (`src/setup/shiki.ts`).
+green accent; code uses GitHub's classic colours (`src/setup/shiki.ts`).
 
 ## Writing slides with Claude Code
 

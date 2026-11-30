@@ -6,8 +6,8 @@
     "dev": "slidev src/slides.md",
     "build": "slidev build src/slides.md --out ../dist",
     "export": "slidev export src/slides.md",
-    "export:latte": "slidev export src/slides.md --output exports/template-latte.pdf",
-    "export:mocha": "slidev export src/slides.md --dark --output exports/template-mocha.pdf"
+    "export:light": "slidev export src/slides.md --output exports/template-light.pdf",
+    "export:dark": "slidev export src/slides.md --dark --output exports/template-dark.pdf"
   },
   "devDependencies": {
     "@slidev/cli": "53.0.0",

@@ -1,52 +1,63 @@
 ---
-layout: cover
+layout: section
 ---
 
-# Lorem ipsum<br>dolor sit amet.
+# Lorem Ipsum Dolor Sit
 
-<p class="lead">Consectetur adipiscing elit.<br>Sed do eiusmod tempor incididunt.</p>
+<p class="lead">Qualifying Exam</p>
 
-::bottom::
-
-Lorem Ipsum · Dolor Sit Amet
-
-Consectetur · 20XX
+<p class="presenter">Chengyi Lux Zhang</p>
 
 <!--
-Gallery 01 · Cover.
-Cover: one short title, a two-line subtitle, and presenter / date in the bottom slot.
-Replace the numbered pattern labels with your topic or remove them.
+Title slide (layout: section). .lead names the occasion; .presenter names the speaker.
+Both are optional.
 -->
 
 ---
 layout: default
 ---
 
-# Consectetur adipiscing elit.
+# Lorem Ipsum
 
-<p class="lead">Lorem ipsum dolor sit amet, sed do eiusmod tempor.</p>
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
 
-<div class="agenda">
-  <div class="agenda-item"><span class="agenda-number">01</span><div><h2>Lorem ipsum</h2><p>Dolor sit amet, consectetur<br>adipiscing elit.</p></div></div>
-  <div class="agenda-item"><span class="agenda-number">02</span><div><h2>Sed do eiusmod</h2><p>Tempor incididunt ut labore<br>et dolore magna aliqua.</p></div></div>
-  <div class="agenda-item"><span class="agenda-number">03</span><div><h2>Ut enim ad minim</h2><p>Veniam, quis nostrud<br>exercitation ullamco.</p></div></div>
-  <div class="agenda-item"><span class="agenda-number">04</span><div><h2>Duis aute irure</h2><p>Dolor in reprehenderit<br>in voluptate velit esse.</p></div></div>
-</div>
+<ul>
+<li>Sed do eiusmod tempor incididunt ut labore</li>
+<li>Ut enim ad minim veniam, quis nostrud exercitation</li>
+</ul>
+
+<p class="note">Duis aute irure dolor in reprehenderit.</p>
 
 <!--
-Gallery 02 · Agenda.
-Agenda: four short items in a two-by-two grid. Change the content rather than adding boxes.
+Text slide. Everything below the title is centred vertically as one group.
+.note carries the one point of the slide.
+-->
+
+---
+layout: default
+---
+
+# Agenda
+
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+<ol class="agenda">
+<li><h2>Lorem</h2><p>Sed do eiusmod tempor incididunt.</p></li>
+<li><h2>Ipsum</h2><p>Ut enim ad minim veniam.</p></li>
+<li><h2>Dolor</h2><p>Quis nostrud exercitation ullamco.</p></li>
+<li><h2>Sit Amet</h2><p>Duis aute irure dolor in reprehenderit.</p></li>
+</ol>
+
+<!--
+ol.agenda: numbered items in a two-column grid. Numbers come from the list.
 -->
 
 ---
 layout: section
 ---
 
-# Sed do eiusmod<br>tempor incididunt.
-
-<p class="lead">Ut labore et dolore magna aliqua.</p>
+# Section Divider
 
 <!--
-Gallery 03 · Section divider.
-Section divider: use this as a pause between parts. One short heading and one supporting line.
+Section divider (layout: section): the title alone, centred.
 -->

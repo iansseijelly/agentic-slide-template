@@ -1,7 +1,7 @@
 ---
 theme: default
 title: Slide Template
-exportFilename: exports/template-latte
+exportFilename: exports/template
 info: |
   A reusable slide starter and layout gallery.
   Lorem ipsum text and illustrative data throughout.
@@ -15,7 +15,7 @@ fonts:
   sans: Inter
   mono: Source Code Pro
   provider: none
-  local: Inter, Source Code Pro, Courier Prime
+  local: Inter, Source Code Pro
 drawings:
   persist: false
 mdc: true
@@ -23,15 +23,7 @@ src: ./slides/opening.md
 ---
 
 ---
-src: ./slides/text.md
----
-
----
-src: ./slides/technical.md
----
-
----
-src: ./slides/quotes-and-labels.md
+src: ./slides/content.md
 ---
 
 ---

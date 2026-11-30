@@ -1,19 +1,23 @@
 ---
-layout: cover
+layout: full-image
 ---
 
-# Lorem ipsum.<br>Dolor sit amet.
+<img class="only-light" src="../assets/figures/example_light.svg" alt="Screenshot placeholder" />
+<img class="only-dark" src="../assets/figures/example_dark.svg" alt="Screenshot placeholder" />
 
-<p class="lead">Consectetur adipiscing elit, sed do eiusmod tempor.</p>
-
-<div class="closing-points"><span>Lorem ipsum</span><span>Dolor sit amet</span><span>Consectetur elit</span></div>
-
-::bottom::
-
-[hello@example.com](mailto:hello@example.com) · [example.com](https://example.com)
+<p class="full-image-caption"><b>Lorem:</b> ipsum dolor sit amet</p>
 
 <!--
-Gallery 14 · Closing / discussion.
-Closing: repeat the central idea, add up to three short takeaways, and a contact.
-Delete unused patterns when starting a real deck; this gallery is not a narrative outline.
+layout: full-image: a screenshot across the full slide width with a caption below,
+and no title or footer. Provide a light and a dark image; the theme picks one.
+-->
+
+---
+layout: section
+---
+
+# Questions
+
+<!--
+Closing slide.
 -->
